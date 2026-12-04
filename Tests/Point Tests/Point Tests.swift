@@ -27,6 +27,17 @@ extension `Point Tests` {
             let world = Tagged<World, Point<2, Int>>(_unchecked: p)
             #expect(screen.underlying == world.underlying)
         }
+        @Test func `A tagged point is built from a point with named components`() {
+            let screen = Tagged<Screen, Point<2, Int>>(Point(x: 1, y: 2))
+            #expect(screen.underlying.x == 1)
+            #expect(screen.underlying.y == 2)
+        }
+        @Test func `Components are read with any integer position type`() {
+            let point = Point<3, Int>(x: 4, y: 5, z: 6)
+            #expect(point[UInt8(0)] == 4)
+            #expect(point[Int16(1)] == 5)
+            #expect(point[UInt(2)] == 6)
+        }
         @Test func `Point storage accepts scalars without arithmetic or sendability requirements`() {
             let value = LocalScalar()
             let point = Point(coordinates: Vector<2, LocalScalar>(repeating: value))

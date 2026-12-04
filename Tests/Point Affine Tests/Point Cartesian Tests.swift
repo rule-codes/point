@@ -25,7 +25,7 @@
 
             @Test func `A coordinate system centred on a point maps it to the zero coordinate`() {
                 let origin = Point(x: 5, y: 5)
-                let system = origin.coordinateSystem(using: Point<2, Int>.cartesian)
+                let system = Coordinate<2, Int>.System(origin: origin, using: Point<2, Int>.cartesian)
                 #expect(system.coordinates(of: origin) == Coordinate(components: Vector(x: 0, y: 0)))
                 #expect(system.point(at: Coordinate(components: Vector(x: 1, y: -1))) == Point(x: 6, y: 4))
             }
