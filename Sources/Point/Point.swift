@@ -1,3 +1,4 @@
+public import Ordinal
 public import Vector
 
 public struct Point<let N: Int, Scalar> {
@@ -8,10 +9,10 @@ public struct Point<let N: Int, Scalar> {
 }
 
 extension Point {
-    /// The component at a position from 0 to `N − 1`, in any integer type. A position outside
-    /// that range traps, as it does on the coordinates.
+    /// The component at a position from 0 to `N − 1`. A position outside that range traps, as it
+    /// does on the coordinates.
     @inlinable
-    public subscript<Position: BinaryInteger>(index: Position) -> Scalar { coordinates[Int(index)] }
+    public subscript(_ position: Ordinal) -> Scalar { coordinates.components[position] }
 }
 
 extension Point: Equatable where Scalar: Equatable {}
