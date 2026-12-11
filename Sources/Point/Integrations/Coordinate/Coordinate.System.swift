@@ -5,10 +5,6 @@
 
     extension Coordinate.System {
 
-        /// The coordinate system with `origin` at the zero coordinate: the coordinates of a point
-        /// are the displacement that `affine` gives from the origin to it, and the point at given
-        /// coordinates is the origin translated by them. A failure of `affine` passes through
-        /// unchanged.
         @inlinable
         public init<PointScalar>(
             origin: Point,

@@ -9,8 +9,6 @@ public struct Point<let N: Int, Scalar> {
 }
 
 extension Point {
-    /// The component at a position from 0 to `N − 1`. A position outside that range traps, as it
-    /// does on the coordinates.
     @inlinable
     public subscript(_ position: Ordinal) -> Scalar { coordinates.components[position] }
 }
