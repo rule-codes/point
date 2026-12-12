@@ -3,16 +3,15 @@
     public import Displacement
 
     extension Point where Scalar: AdditiveArithmetic {
-
         @inlinable
         public static var cartesian: Affine<Self, Displacement<N, Scalar>, Never> {
-            .componentwise(
-                coordinates: { $0.coordinates },
-                point: Point.init,
-                components: { $0.components },
-                displacement: Displacement.init,
-                translating: +,
-                subtracting: { start, end in end - start }
+            Affine(
+                translating: { point, offset in
+                    Point(coordinates: point.coordinates + offset.components)
+                },
+                displacement: { start, end in
+                    Displacement(components: end.coordinates - start.coordinates)
+                }
             )
         }
     }
