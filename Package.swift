@@ -38,12 +38,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Point"),
                 .product(name: "Tagged", package: "tagged"),
-            ]
-        ),
-        .testTarget(
-            name: "Point Affine Tests",
-            dependencies: [
-                .target(name: "Point"),
                 .product(name: "Affine", package: "affine"),
                 .product(name: "Displacement", package: "displacement"),
                 .product(name: "Coordinate", package: "coordinate"),
