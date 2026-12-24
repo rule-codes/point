@@ -13,8 +13,17 @@ extension Point {
     public subscript(_ position: Ordinal) -> Scalar { coordinates.components[position] }
 }
 
-extension Point: Equatable where Scalar: Equatable {}
-extension Point: Hashable where Scalar: Hashable {}
+extension Point: Equatable where Scalar: Equatable {
+    @inlinable
+    @inline(__always)
+    public static func == (lhs: Self, rhs: Self) -> Bool { lhs.coordinates == rhs.coordinates }
+}
+
+extension Point: Hashable where Scalar: Hashable {
+    @inlinable
+    public func hash(into hasher: inout Hasher) { hasher.combine(coordinates) }
+}
+
 extension Point: Sendable where Scalar: Sendable {}
 
 extension Point {
