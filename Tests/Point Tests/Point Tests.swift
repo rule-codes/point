@@ -1,6 +1,9 @@
 import Point
-import Tagged
 import Testing
+
+#if Tagged
+    import Tagged
+#endif
 
 private enum Screen {}
 private enum World {}
@@ -21,17 +24,19 @@ extension `Point Tests` {
             dimension(Vector<3, Int>.self)
             dimension(Vector<8, Int>.self)
         }
-        @Test func `Point domains have independent identities`() {
-            let p = Point(coordinates: Vector<2, Int>([1, 2]))
-            let screen = Tagged<Screen, Point<2, Int>>(_unchecked: p)
-            let world = Tagged<World, Point<2, Int>>(_unchecked: p)
-            #expect(screen.underlying == world.underlying)
-        }
-        @Test func `A tagged point is built from a point with named components`() {
-            let screen = Tagged<Screen, Point<2, Int>>(Point(x: 1, y: 2))
-            #expect(screen.underlying.x == 1)
-            #expect(screen.underlying.y == 2)
-        }
+        #if Tagged
+            @Test func `Point domains have independent identities`() {
+                let p = Point(coordinates: Vector<2, Int>([1, 2]))
+                let screen = Tagged<Screen, Point<2, Int>>(_unchecked: p)
+                let world = Tagged<World, Point<2, Int>>(_unchecked: p)
+                #expect(screen.underlying == world.underlying)
+            }
+            @Test func `A tagged point is built from a point with named components`() {
+                let screen = Tagged<Screen, Point<2, Int>>(Point(x: 1, y: 2))
+                #expect(screen.underlying.x == 1)
+                #expect(screen.underlying.y == 2)
+            }
+        #endif
         @Test func `Components are read at a position of their own dimension`() {
             let point = Point<3, Int>(x: 4, y: 5, z: 6)
             #expect(point[0] == 4)

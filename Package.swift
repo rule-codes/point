@@ -25,10 +25,10 @@ let package = Package(
         .target(
             name: "Point",
             dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Displacement", package: "displacement"),
-                .product(name: "Coordinate", package: "coordinate"),
-                .product(name: "Affine", package: "affine"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Tagged"])),
+                .product(name: "Displacement", package: "displacement", condition: .when(traits: ["Affine"])),
+                .product(name: "Coordinate", package: "coordinate", condition: .when(traits: ["Affine"])),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
                 .product(name: "Vector", package: "vector"),
                 .product(name: "Finite", package: "finite"),
             ]
@@ -37,10 +37,10 @@ let package = Package(
             name: "Point Tests",
             dependencies: [
                 .target(name: "Point"),
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Affine", package: "affine"),
-                .product(name: "Displacement", package: "displacement"),
-                .product(name: "Coordinate", package: "coordinate"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Tagged"])),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
+                .product(name: "Displacement", package: "displacement", condition: .when(traits: ["Affine"])),
+                .product(name: "Coordinate", package: "coordinate", condition: .when(traits: ["Affine"])),
             ]
         ),
     ],
