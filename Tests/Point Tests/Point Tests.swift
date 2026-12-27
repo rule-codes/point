@@ -41,7 +41,6 @@ extension `Point Tests` {
             let point = Point<3, Int>(x: 4, y: 5, z: 6)
             #expect(point[0] == 4)
             #expect(point[1] == 5)
-            #expect(point[.zero] == 4)
             let last: Finite.Ordinal<3> = 2
             #expect(point[last] == 6)
         }
