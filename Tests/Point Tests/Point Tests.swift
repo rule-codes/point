@@ -12,7 +12,7 @@ extension `Point Tests` {
     @Suite struct `Points preserve representation and domain identity` {
         private func dimension<let N: Int>(_ type: Vector<N, Int>.Type) {
             let point = Point(coordinates: Vector<N, Int>(InlineArray { $0 }))
-            for i in (0..<N) { #expect(point[Ordinal(UInt(i))] == i) }
+            for (value, position) in Finite.Ordinal<N>.allCases.enumerated() { #expect(point[position] == value) }
             #expect(Set([point, point]).count == 1)
         }
         @Test func `Points preserve components in one two three and eight dimensions`() {
@@ -32,12 +32,12 @@ extension `Point Tests` {
             #expect(screen.underlying.x == 1)
             #expect(screen.underlying.y == 2)
         }
-        @Test func `Components are read at an ordinal position`() {
+        @Test func `Components are read at a position of their own dimension`() {
             let point = Point<3, Int>(x: 4, y: 5, z: 6)
             #expect(point[0] == 4)
-            #expect(point[Ordinal(1)] == 5)
+            #expect(point[1] == 5)
             #expect(point[.zero] == 4)
-            let last: Ordinal = 2
+            let last: Finite.Ordinal<3> = 2
             #expect(point[last] == 6)
         }
         @Test func `Point storage accepts scalars without arithmetic or sendability requirements`() {

@@ -18,7 +18,7 @@ let package = Package(
             traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"])), .trait(name: "Vector", condition: .when(traits: ["Affine"]))]
         ),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/finite", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "Coordinate", package: "coordinate"),
                 .product(name: "Affine", package: "affine"),
                 .product(name: "Vector", package: "vector"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Finite", package: "finite"),
             ]
         ),
         .testTarget(

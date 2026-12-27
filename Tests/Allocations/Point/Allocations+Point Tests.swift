@@ -44,7 +44,7 @@
 
         @Test
         func `Point subscript by hand`() {
-            Self.record("Point.subscript(_:)", expected: 0) { Benchmark.consume(Self.point[1 as Ordinal]) }
+            Self.record("Point.subscript(_:)", expected: 0) { Benchmark.consume(Self.point[1]) }
         }
 
         @Test

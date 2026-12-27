@@ -1,4 +1,4 @@
-public import Ordinal
+public import Finite
 public import Vector
 
 public struct Point<let N: Int, Scalar> {
@@ -10,7 +10,7 @@ public struct Point<let N: Int, Scalar> {
 
 extension Point {
     @inlinable
-    public subscript(_ position: Ordinal) -> Scalar { coordinates.components[position] }
+    public subscript(_ position: Finite.Ordinal<N>) -> Scalar { coordinates.components[position] }
 }
 
 extension Point: Equatable where Scalar: Equatable {
